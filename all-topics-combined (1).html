@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Architecture &amp; Storage Systems — Complete Study Compilation</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .master-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav.toc {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .toc-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toc-links a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+
+    .toc-links a:hover {
+      background: #dbeafe;
+    }
+
+    .topic-module {
+      margin-top: 2.5rem;
+      padding-top: 0.5rem;
+    }
+
+    .topic-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.65rem 2rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .topic-banner h2.topic-title {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .topic-banner p.topic-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 0;
+    }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem 2rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    section.card-section h2 {
+      font-size: 1.22rem;
+      color: #0f172a;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.card-section h3 {
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    blockquote {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      color: #0f172a;
+      font-style: italic;
+      margin-bottom: 0.9rem;
+    }
+
+    .component-list, .phase-list, .factor-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    .component-item, .factor-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      background: #fafcff;
+    }
+
+    .component-title, .factor-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.03rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .component-desc, .factor-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      background: #fafcff;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .phase-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .phase-steps {
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .phase-steps li {
+      margin-bottom: 0.35rem;
+    }
+
+    .phase-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid-two, .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .role-card, .device-card, .spec-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      background: #fafcff;
+    }
+
+    .role-card h3, .device-card h3, .spec-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .role-card p, .device-card p, .spec-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    ul.clean-list, ol.clean-list {
+      padding-left: 1.3rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    ul.clean-list li:last-child, ol.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .strong-label {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .memory-name, .unit-name, .tier-name, .criterion-name, .mem-name, .factor-name {
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .key-trait {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .example-box, .workflow-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .example-box ol {
+      padding-left: 1.3rem;
+      color: var(--muted);
+    }
+
+    .example-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    .verdict-box {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .verdict-title {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.25rem 0 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    @media print {
+      nav.toc {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .topic-banner, section.card-section, .master-header {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="master-header">
+      <span class="eyebrow">Combined Study &amp; Reference Compilation</span>
+      <h1>Computer Architecture &amp; Storage Systems</h1>
+      <p class="subtitle">All six study modules organized into a single unified HTML document with quick section navigation.</p>
+    </header>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Jump to Topic</div>
+      <div class="toc-links">
+        <a href="#topic-1">1. CPU Components &amp; Memory</a>
+        <a href="#topic-2">2. Fetch–Decode–Execute Cycle</a>
+        <a href="#topic-3">3. Disks &amp; Tape in a Lab/Centre</a>
+        <a href="#topic-4">4. Sequential vs. Direct Access</a>
+        <a href="#topic-5">5. RAM vs. ROM</a>
+        <a href="#topic-6">6. Archival Storage Assessment</a>
+        <a href="#topic-7">7. Clock Speed Critique</a>
+        <a href="#topic-8">8. 60-Student Lab Design</a>
+      </div>
+    </nav>
+
+    <!-- TOPIC 1 -->
+    <div id="topic-1" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 1 • Computer Architecture Study Guide</span>
+        <h2 class="topic-title">CPU Functional Components &amp; Memory Types</h2>
+        <p class="topic-sub">Overview of the three primary functional units of a Central Processing Unit (CPU) and four memory types with one key characteristic each.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="cpu-components-heading">
+        <h2 id="cpu-components-heading">1. Three Main Functional Components of the CPU</h2>
+        <ol class="component-list">
+          <li class="component-item">
+            <div class="component-title">Arithmetic and Logic Unit (ALU)</div>
+            <p class="component-desc">Performs all arithmetic operations (such as addition, subtraction, multiplication, and division) and logical comparisons (such as AND, OR, NOT, and equality/magnitude checks) on data.</p>
+          </li>
+          <li class="component-item">
+            <div class="component-title">Control Unit (CU)</div>
+            <p class="component-desc">Directs the operation of the processor by fetching, decoding, and executing instructions, and coordinating data flow among the ALU, memory, and input/output devices.</p>
+          </li>
+          <li class="component-item">
+            <div class="component-title">Registers</div>
+            <p class="component-desc">Small, ultra-fast on-chip storage locations inside the CPU that temporarily hold instructions, memory addresses, and intermediate data actively being processed.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card-section" aria-labelledby="memory-types-heading">
+        <h2 id="memory-types-heading">2. Four Types of Memory &amp; Key Characteristics</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Memory Type</th>
+                <th>Key Characteristic</th>
+                <th>Role Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="memory-name">RAM (Random Access Memory)</td>
+                <td class="key-trait">Volatile working memory</td>
+                <td>Temporarily stores active programs and data currently in use; contents are lost when power is turned off.</td>
+              </tr>
+              <tr>
+                <td class="memory-name">ROM (Read-Only Memory)</td>
+                <td class="key-trait">Non-volatile permanent storage</td>
+                <td>Retains essential startup instructions (such as firmware/BIOS) even after power is removed.</td>
+              </tr>
+              <tr>
+                <td class="memory-name">Cache Memory</td>
+                <td class="key-trait">High-speed buffer closer to the CPU than RAM</td>
+                <td>Stores frequently accessed instructions and data to reduce average memory access latency.</td>
+              </tr>
+              <tr>
+                <td class="memory-name">Registers</td>
+                <td class="key-trait">Fastest memory located directly inside the CPU</td>
+                <td>Holds immediate operands, addresses, and control flags needed during a single clock cycle.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 2 -->
+    <div id="topic-2" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 2 • Computer Architecture Study Guide</span>
+        <h2 class="topic-title">The Fetch–Decode–Execute Instruction Cycle</h2>
+        <p class="topic-sub">How the Control Unit, Arithmetic and Logic Unit (ALU), and key CPU registers coordinate with main memory to process program instructions.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">1. Cycle Overview &amp; Memory Interaction</h2>
+        <p>The <strong>fetch–decode–execute cycle</strong> (also called the <em>instruction cycle</em>) is the continuous operational loop of a Central Processing Unit (CPU). During each cycle, the processor retrieves a machine instruction from <strong>main memory</strong> (RAM), determines what operation it specifies, executes that operation on data, and prepares for the next instruction.</p>
+        <p>Because main memory is slower than on-chip CPU circuitry, data and instructions move between main memory and the CPU across system buses (address bus, data bus, and control bus) using specialized interface registers—specifically the <strong>Memory Address Register (MAR)</strong> and <strong>Memory Data Register (MDR)</strong>.</p>
+      </section>
+
+      <section class="card-section" aria-labelledby="phases-heading">
+        <h2 id="phases-heading">2. Three Phases of the Instruction Cycle</h2>
+        <ol class="phase-list">
+          <li class="phase-card">
+            <div class="phase-header">
+              <span class="phase-badge">Phase 1</span>
+              <span class="phase-title">Fetch</span>
+            </div>
+            <ul class="phase-steps">
+              <li>The <strong>Program Counter (PC)</strong> holds the memory address of the next instruction to be executed.</li>
+              <li>The <strong>Control Unit (CU)</strong> copies this address from the <code>PC</code> into the <strong>Memory Address Register (MAR)</strong> and places the address onto the address bus.</li>
+              <li>The CU asserts a memory-read control signal. Main memory reads the instruction at that address and transfers it over the data bus into the <strong>Memory Data Register (MDR)</strong>.</li>
+              <li>The instruction is copied from the <code>MDR</code> into the <strong>Instruction Register (IR)</strong>, and the <code>PC</code> is incremented to point to the following instruction in memory.</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-header">
+              <span class="phase-badge">Phase 2</span>
+              <span class="phase-title">Decode</span>
+            </div>
+            <ul class="phase-steps">
+              <li>The <strong>Control Unit (CU)</strong> inspects the binary instruction stored in the <strong>Instruction Register (IR)</strong>.</li>
+              <li>The CU separates the <em>opcode</em> (the operation to perform, such as load, add, store, or jump) from the <em>operands</em> (registers, immediate values, or memory addresses).</li>
+              <li>Based on the decoded instruction, the CU generates the sequence of internal control signals needed to route data and activate the appropriate hardware units.</li>
+            </ul>
+          </li>
+
+          <li class="phase-card">
+            <div class="phase-header">
+              <span class="phase-badge">Phase 3</span>
+              <span class="phase-title">Execute</span>
+            </div>
+            <ul class="phase-steps">
+              <li><strong>Memory Operand Read (if needed):</strong> If an operand resides in main memory, the CU loads its address into the <code>MAR</code>, issues a read signal, and brings the operand into the <code>MDR</code>.</li>
+              <li><strong>Computation:</strong> For arithmetic or logical instructions, the <strong>Arithmetic and Logic Unit (ALU)</strong> operates on inputs (often combining an operand from the <code>MDR</code> or another register with a value in the <strong>Accumulator</strong>) and writes the result back to the <strong>Accumulator</strong> (and updates status flags).</li>
+              <li><strong>Memory Write / Control Flow (if needed):</strong> For store instructions, the CU places the target address in the <code>MAR</code>, places the data (such as the <code>Accumulator</code> value) in the <code>MDR</code>, and asserts a memory-write signal to update main memory. For branch/jump instructions, the CU updates the <code>PC</code> with the target address.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card-section" aria-labelledby="components-heading">
+        <h2 id="components-heading">3. Roles of CPU Units &amp; Registers in Memory Interaction</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Primary Role &amp; Interaction with Main Memory</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="unit-name">Control Unit (CU)</td>
+                <td>Orchestrates every phase of the cycle by issuing read/write control signals, gating data between registers and buses, decoding instructions in the <code>IR</code>, and directing the <code>ALU</code> and main memory.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Arithmetic and Logic Unit (ALU)</td>
+                <td>Executes arithmetic (addition, subtraction, etc.) and logic (AND, OR, XOR, comparisons) operations. It does not access main memory directly; it reads operands supplied via registers/<code>MDR</code> and stores results in registers such as the <code>Accumulator</code>.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Program Counter (PC)</td>
+                <td>Tracks the main memory address of the next instruction to fetch and increments automatically (unless altered by a branch/jump) so the CPU steps through instructions sequentially.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Instruction Register (IR)</td>
+                <td>Holds the fetched machine instruction currently being decoded and executed by the CU, freeing the <code>MDR</code> for subsequent data transfers with main memory.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Memory Address Register (MAR)</td>
+                <td>Holds the exact main memory address being read from or written to during a memory access operation, feeding the address bus.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Memory Data Register (MDR)</td>
+                <td>Acts as a two-way staging buffer connected to the data bus: receives instructions or data read from main memory, and holds data to be written into main memory.</td>
+              </tr>
+              <tr>
+                <td class="unit-name">Accumulator (AC)</td>
+                <td>A working register used by the ALU to hold intermediate or final calculation results and supply one operand for arithmetic/logic operations; its contents can be loaded from memory (via <code>MDR</code>) or stored back to memory (via <code>MDR</code> and <code>MAR</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="walkthrough-heading">
+        <h2 id="walkthrough-heading">4. Concrete Walkthrough: <code>ADD [200]</code></h2>
+        <div class="example-box">
+          <p>Suppose <code>PC = 100</code>, main memory address <code>100</code> holds <code>ADD [200]</code>, memory address <code>200</code> holds the number <code>15</code>, and the <code>Accumulator</code> currently holds <code>25</code>:</p>
+          <ol>
+            <li><strong>Fetch:</strong> <code>MAR &larr; 100</code> (from <code>PC</code>); main memory returns <code>ADD [200]</code> into <code>MDR</code>; <code>IR &larr; ADD [200]</code>; <code>PC</code> increments to <code>101</code>.</li>
+            <li><strong>Decode:</strong> The <code>CU</code> decodes <code>ADD</code> as an ALU addition and <code>[200]</code> as main memory address <code>200</code>.</li>
+            <li><strong>Execute:</strong> The <code>CU</code> sets <code>MAR &larr; 200</code> and reads <code>15</code> from main memory into <code>MDR</code>. The <code>ALU</code> adds the <code>Accumulator</code> (<code>25</code>) and <code>MDR</code> (<code>15</code>), storing the sum <code>40</code> back into the <code>Accumulator</code>.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 3 -->
+    <div id="topic-3" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 3 • Storage Architecture Case Study</span>
+        <h2 class="topic-title">Magnetic Disks &amp; Magnetic Tape in a University Computer Centre</h2>
+        <p class="topic-sub">Deploying hard disk drives (HDDs) for live student records and magnetic tape for periodic backups, archival retention, and disaster recovery.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="t3-overview-heading">
+        <h2 id="t3-overview-heading">1. Architectural Roles of HDDs and Magnetic Tape</h2>
+        <p>A university computer centre manages continuous transactional workloads—such as course registrations, exam grading, fee billing, and transcript updates—alongside strict compliance and retention requirements for historical student records. Combining <strong>magnetic disks (Hard Disk Drives / HDD arrays)</strong> for online primary storage with <strong>magnetic tape</strong> for periodic backups and long-term archiving balances low-latency access, high throughput, cost efficiency, and offline resilience.</p>
+        <div class="grid-two">
+          <div class="role-card">
+            <h3>Magnetic Disks (HDDs): Live Student Records</h3>
+            <p>Provide direct, random-access block storage inside Storage Area Networks (SANs) or Network-Attached Storage (NAS) arrays. Read/write heads seek rapidly across concentric tracks and sectors to serve concurrent database queries and daily operational updates.</p>
+          </div>
+          <div class="role-card">
+            <h3>Magnetic Tape: Periodic Backups &amp; Archives</h3>
+            <p>Provides high-capacity, low-cost-per-terabyte sequential storage on removable cartridges managed by an automated tape library. Ideal for large periodic backup streams, long-term academic archives, and air-gapped protection against ransomware or accidental deletion.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="live-records-heading">
+        <h2 id="live-records-heading">2. Storing Live Student Records on Magnetic Disks</h2>
+        <p>Live student information systems (SIS) and relational databases require predictable I/O performance, fault tolerance, and rapid recovery from single-drive failures.</p>
+        <ul class="clean-list">
+          <li><span class="strong-label">RAID Redundancy &amp; Availability:</span> Enterprise HDDs are configured in RAID levels (such as RAID 10 for write-heavy transactional databases or RAID 6 for high-capacity pools with dual-drive failure tolerance) with hot-spare drives so live registration or grading sessions continue uninterrupted if a disk fails.</li>
+          <li><span class="strong-label">Random-Access Database I/O:</span> Indexes, enrollment tables, financial ledgers, and authentication logs are frequently queried and updated in small blocks; random access on magnetic disks allows targeted retrieval without scanning unrelated records.</li>
+          <li><span class="strong-label">Snapshots &amp; Disk-to-Disk Staging:</span> Volume snapshots on the disk array create point-in-time images of the live database, while a dedicated disk backup target acts as a fast landing zone before streaming backup sets to tape.</li>
+          <li><span class="strong-label">Tiering with Faster Media:</span> Hot index tables or peak registration queues can sit on SSD/NVMe cache tiers in front of high-capacity enterprise HDDs, keeping hardware costs manageable for large student and alumni datasets.</li>
+        </ul>
+      </section>
+
+      <section class="card-section" aria-labelledby="backups-heading">
+        <h2 id="backups-heading">3. Periodic Backups &amp; Archiving with Magnetic Tape</h2>
+        <p>Because tape drives read and write sequentially along a long wound ribbon, magnetic tape excels when transferring large, contiguous backup streams rather than serving random real-time queries.</p>
+        <div class="workflow-box">
+          <h3>Recommended Backup Cadence &amp; Retention Schedule</h3>
+          <ol class="clean-list">
+            <li><span class="strong-label">Nightly Incremental or Differential Backups:</span> Capture only records and database transaction logs changed since the previous backup window, minimizing backup duration and campus network load during off-peak hours.</li>
+            <li><span class="strong-label">Weekly Full Backups:</span> Write a complete, consistent baseline snapshot of the student records database and supporting files to tape cartridges for straightforward full-system restoration.</li>
+            <li><span class="strong-label">Semester / Annual Archival Snapshots:</span> Export end-of-term grade rosters, degree audit records, and alumni transcripts to dedicated archive cartridges retained for multi-year statutory and institutional requirements.</li>
+            <li><span class="strong-label">Offline / Off-Site Vaulting:</span> Eject completed backup cartridges from the automated tape library and store copies in a fire-rated off-site vault or keep them logically/physically offline ("air-gapped") so malware on the campus network cannot encrypt or overwrite backup media.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="t3-comparison-heading">
+        <h2 id="t3-comparison-heading">4. Operational Comparison in the Computer Centre</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Magnetic Disks (HDD Arrays)</th>
+                <th>Magnetic Tape (Tape Library)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tier-name">Access Pattern</td>
+                <td>Direct / random block access; low seek latency for live database queries and updates.</td>
+                <td>Sequential access; high seek time to locate data, very high sustained streaming throughput once positioned.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Primary Use Case</td>
+                <td>Live student databases, active applications, snapshots, and fast staging/recovery disks.</td>
+                <td>Periodic full/incremental backups, long-term academic archives, and air-gapped disaster recovery copies.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Cost &amp; Density</td>
+                <td>Higher ongoing cost per TB (plus rack power/cooling for spinning platters); moderate density.</td>
+                <td>Very low cost per TB, zero power draw when cartridges sit idle on shelves, and very high cartridge capacity.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Key Operational Caveat</td>
+                <td>Online-connected arrays remain exposed to logical corruption or ransomware if not isolated.</td>
+                <td>Slower restore time for small or scattered files; requires media rotation, barcode tracking, and periodic readability checks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 4 -->
+    <div id="topic-4" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 4 • Storage Systems Study Guide</span>
+        <h2 class="topic-title">Sequential Access vs. Direct Access Storage Devices</h2>
+        <p class="topic-sub">Comparing data retrieval methods, access times, typical applications, and cost per unit of storage across sequential media (e.g., magnetic tape) and direct access media (e.g., magnetic disk and optical disk).</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="t4-overview-heading">
+        <h2 id="t4-overview-heading">1. Overview of Access Paradigms</h2>
+        <p>Secondary storage devices differ fundamentally in how the read/write mechanism locates and retrieves data blocks on the physical medium. This distinction shapes performance, workload suitability, and storage economics.</p>
+        <div class="grid-two">
+          <div class="device-card">
+            <h3>Sequential Access Devices (e.g., Magnetic Tape)</h3>
+            <p>Data is stored in a linear sequence along a continuous medium. To read a target record, the storage drive must wind or pass through preceding records in order until reaching the desired position.</p>
+          </div>
+          <div class="device-card">
+            <h3>Direct Access Devices (e.g., Magnetic Disk, Optical Disk)</h3>
+            <p>Data is organized into addressable physical locations (such as tracks, sectors, or blocks) so the read/write head or optical pickup can move directly to the target area without reading intervening records sequentially.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="t4-comparison-heading">
+        <h2 id="t4-comparison-heading">2. Side-by-Side Comparison Across Key Criteria</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison Criterion</th>
+                <th>Sequential Access Devices (e.g., Magnetic Tape)</th>
+                <th>Direct Access Devices (e.g., Magnetic Disk, Optical Disk)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="criterion-name">Data Retrieval Method</td>
+                <td>Records are read or written serially along a linear tape ribbon. Locating an item requires winding forward or backward past intervening data; once aligned, large contiguous blocks can stream at high sustained rates.</td>
+                <td>Addresses are mapped directly to specific tracks/sectors/blocks. Read/write heads on magnetic disks or laser pickups on optical discs jump nearly directly to the target location for random or indexed reads and updates.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Access Time</td>
+                <td><strong>Relatively slow and variable.</strong> Seeking to an arbitrary position can take seconds to tens of seconds because the tape must physically wind to the right spot, even though subsequent sequential transfer throughput is high.</td>
+                <td><strong>Much faster and more predictable (especially magnetic disks).</strong> Magnetic disks typically achieve millisecond-level access times (seek time + rotational latency); optical disks have slower seek/rotation speeds than magnetic hard drives, but still avoid full-tape winding delays.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Typical Applications</td>
+                <td>Periodic full or incremental backups, cold storage, long-term regulatory/institutional archives, and offline/air-gapped disaster recovery copies.</td>
+                <td><strong>Magnetic disks:</strong> Operating systems, live databases, transactional servers, user files, and active application storage.<br /><strong>Optical disks:</strong> Software/media distribution, archival discs, and read-only or write-once record keeping.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Cost per Unit of Storage</td>
+                <td><strong>Lowest cost per gigabyte/terabyte</strong> for large-scale capacity, with minimal power consumption when cartridges sit idle on shelves—though drive/library hardware and media handling add operational overhead.</td>
+                <td><strong>Higher cost per unit of storage</strong> than magnetic tape for equivalent raw archive capacity (magnetic HDDs cost more per TB than tape cartridges, and optical media is generally less economical at massive enterprise scale).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="takeaways-heading">
+        <h2 id="takeaways-heading">3. Summary Takeaways</h2>
+        <ul class="clean-list">
+          <li><span class="strong-label">Choose Sequential Access (Magnetic Tape)</span> when storing massive datasets infrequently accessed in full streams—such as scheduled backups and long-term archives—where low cost per terabyte and offline protection outweigh slow random seek times.</li>
+          <li><span class="strong-label">Choose Direct Access (Magnetic Disk, Optical Disk)</span> when applications require rapid, non-linear lookup or frequent updates to specific records, with magnetic disks serving active read/write workloads and optical disks serving portable or read-oriented distribution/archival needs.</li>
+        </ul>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 5 -->
+    <div id="topic-5" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 5 • Memory Architecture Study Guide</span>
+        <h2 class="topic-title">RAM (SRAM &amp; DRAM) vs. ROM (PROM, EPROM &amp; EEPROM)</h2>
+        <p class="topic-sub">Comparing volatility, speed, cost, read/write capability, and operational roles during system boot-up and program execution.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="matrix-heading">
+        <h2 id="matrix-heading">1. Comparison Matrix: Volatility, Speed, Cost &amp; Read/Write Capability</h2>
+        <p><strong>Random Access Memory (RAM)</strong> provides fast, modifiable working storage for active software, whereas <strong>Read-Only Memory (ROM)</strong> provides persistent storage for firmware and initialization routines. Within each family, circuit design creates distinct trade-offs:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Memory Type</th>
+                <th>Volatility</th>
+                <th>Speed</th>
+                <th>Cost (per bit)</th>
+                <th>Read/Write Capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mem-name">SRAM<br />(Static RAM)</td>
+                <td>Volatile (loses data when powered off; uses flip-flop latches without periodic charge refresh).</td>
+                <td>Very fast (lowest latency among RAM types; often used for CPU caches).</td>
+                <td>Highest cost per bit (requires ~6 transistors per bit, limiting density).</td>
+                <td>Byte/word read and write at full speed during normal operation without special erase cycles.</td>
+              </tr>
+              <tr>
+                <td class="mem-name">DRAM<br />(Dynamic RAM)</td>
+                <td>Volatile (loses data without power and requires periodic electrical refresh of capacitor cells).</td>
+                <td>Fast, but slower than SRAM due to refresh overhead and slightly higher access latency.</td>
+                <td>Low cost per bit (1 transistor + 1 capacitor per bit enables high density for main system RAM).</td>
+                <td>Byte/word read and write during normal operation (with periodic refresh cycles).</td>
+              </tr>
+              <tr>
+                <td class="mem-name">PROM<br />(Programmable ROM)</td>
+                <td>Non-volatile (retains programmed bit states without power).</td>
+                <td>Read speeds are relatively slow compared to RAM/SRAM; one-time programming is a separate step.</td>
+                <td>Moderate to low for fixed/one-time batches; higher per-unit cost for small custom runs than mask ROM.</td>
+                <td>Read-only after a single write/programming operation (fuses/antifuses are permanently blown/set; cannot be erased and reprogrammed).</td>
+              </tr>
+              <tr>
+                <td class="mem-name">EPROM<br />(Erasable PROM)</td>
+                <td>Non-volatile (trapped charge on floating gates persists without power).</td>
+                <td>Read speeds are slower than RAM; erasure and reprogramming are slow off-line batch operations.</td>
+                <td>Higher than DRAM due to floating-gate cells, quartz window packaging (for UV erase), and programming steps.</td>
+                <td>Writable/reprogrammable after full chip erasure via ultraviolet (UV) light through a quartz window; not byte-writable in-circuit during normal execution.</td>
+              </tr>
+              <tr>
+                <td class="mem-name">EEPROM<br />(Electrically Erasable PROM)</td>
+                <td>Non-volatile (retains data without power using electrically controlled floating/charge-trap gates).</td>
+                <td>Read speeds are slower than RAM; write/erase cycles are much slower than RAM reads/writes.</td>
+                <td>Higher cost per bit than DRAM and typically higher than flash-style bulk storage for large capacities.</td>
+                <td>Electrically erasable and writable at the byte or word level (often in-circuit), with finite write/erase endurance cycles.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="boot-heading">
+        <h2 id="boot-heading">2. Roles During System Boot-Up</h2>
+        <div class="grid-two">
+          <div class="role-card">
+            <h3>ROM Family (PROM, EPROM, EEPROM)</h3>
+            <p>Provides the initial, non-volatile instructions needed when power is first applied before system RAM is ready.</p>
+            <ul class="clean-list">
+              <li><span class="strong-label">Initial Code &amp; POST:</span> Stores bootstrap/firmware code (such as BIOS/UEFI or embedded bootloader) that runs Power-On Self-Test (POST), initializes hardware controllers, and configures memory timing.</li>
+              <li><span class="strong-label">Reprogrammability in Boot:</span> Legacy systems used PROM or UV-erasable EPROM for boot firmware, while modern systems rely on electrically rewritable non-volatile memory (such as EEPROM or flash variants) to store firmware and configuration settings that can be updated without removing the chip or exposing it to UV light.</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <h3>RAM Family (SRAM, DRAM)</h3>
+            <p>Starts uninitialized or empty at power-on and becomes ready once the boot firmware enables and tests memory controllers.</p>
+            <ul class="clean-list">
+              <li><span class="strong-label">DRAM (System Main Memory):</span> Initialized and tested during boot (e.g., memory sizing and refresh setup); once ready, it receives the operating system kernel and boot loader code copied from non-volatile storage.</li>
+              <li><span class="strong-label">SRAM (Fast Scratchpad / Cache):</span> Available quickly on-chip or tightly coupled to the processor to hold stack/boot variables or cache instructions as initialization progresses.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="execution-heading">
+        <h2 id="execution-heading">3. Roles During Program Execution</h2>
+        <div class="grid-two">
+          <div class="role-card">
+            <h3>RAM Family (SRAM, DRAM)</h3>
+            <p>Serves as the primary active workspace where running programs read, compute, and modify data continuously.</p>
+            <ul class="clean-list">
+              <li><span class="strong-label">DRAM:</span> Holds the active operating system, application code, heap/stack structures, and working datasets in high-capacity main memory.</li>
+              <li><span class="strong-label">SRAM:</span> Operates at high speed as CPU cache (L1/L2/L3) or high-speed buffer memory to bridge processor speed and DRAM latency for frequently accessed instructions and data.</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <h3>ROM Family (PROM, EPROM, EEPROM)</h3>
+            <p>Plays a secondary or specialized role during steady-state program execution.</p>
+            <ul class="clean-list">
+              <li><span class="strong-label">Read-Only / Firmware Services:</span> Supplies fixed lookup tables, constant routines, or low-level firmware services that do not change during execution.</li>
+              <li><span class="strong-label">Persistent State Updates:</span> Unlike PROM or EPROM (which cannot be casually modified during normal runtime), <code>EEPROM</code> can store small configuration parameters, calibration values, or non-volatile state changes when needed, though much slower than RAM.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 6 -->
+    <div id="topic-6" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 6 • Records &amp; Storage Assessment</span>
+        <h2 class="topic-title">Long-Term Archiving of Institutional Records</h2>
+        <p class="topic-sub">Evaluating a magnetic tape library, a hard-disk-based mass storage array (RAID/NAS), and optical discs (CD/DVD/Blu-ray) across storage capacity, cost per GB, durability, and data retrieval time.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="verdict-heading">
+        <h2 id="verdict-heading">1. Overall Assessment &amp; Recommendation</h2>
+        <div class="verdict-box">
+          <div class="verdict-title">Most Suitable Primary Archive Medium: Magnetic Tape Library</div>
+          <p>For multi-decade institutional archiving—such as legal records, financial ledgers, academic transcripts, regulatory filings, and research datasets—a <strong>magnetic tape library</strong> is generally the most suitable primary medium. It combines high cartridge capacity, the lowest ongoing cost per GB for large cold datasets, strong archival stability under controlled storage with air-gapped protection, and acceptable retrieval times for archival workflows where occasional multi-second to minute-level mount/seek delays are tolerable.</p>
+        </div>
+        <p style="margin-top: 0.9rem;">A <strong>hard-disk-based RAID/NAS array</strong> is better suited to active/near-line repositories and fast staging/cache tiers where rapid random retrieval is frequent, while <strong>optical discs (CD/DVD/Blu-ray)</strong> are typically limited to small-scale, niche, or low-volume write-once records due to low per-disc capacity and handling/migration overhead at enterprise scale.</p>
+      </section>
+
+      <section class="card-section" aria-labelledby="t6-matrix-heading">
+        <h2 id="t6-matrix-heading">2. Comparative Evaluation Across Four Core Criteria</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Magnetic Tape Library</th>
+                <th>Hard-Disk Array (RAID / NAS)</th>
+                <th>Optical Discs (CD / DVD / Blu-ray)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="criterion-name">Storage Capacity</td>
+                <td><strong>High scalability:</strong> Individual enterprise tape cartridges hold multiple terabytes natively (compressed even higher), and robotic libraries scale to petabytes in compact footprints using removable slots.</td>
+                <td><strong>High online capacity:</strong> Enterprise HDDs in RAID/NAS enclosures scale easily to tens or hundreds of terabytes and petabytes, though capacity requires powered chassis, drive bays, and controllers.</td>
+                <td><strong>Low capacity per unit:</strong> CDs (~700 MB) and DVDs (~4.7–8.5 GB) are tiny for institutional archives; Blu-ray/archive discs hold tens to hundreds of GB per disc, requiring high physical disc counts and jukeboxes for large archives.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Cost per GB</td>
+                <td><strong>Lowest total cost for large archives:</strong> Very low media cost per GB, zero power draw for off-line/parked cartridges, and low cooling overhead—though initial tape drive/library hardware and media management apply.</td>
+                <td><strong>Higher ongoing cost per GB:</strong> Drive hardware, RAID controllers/NAS heads, rack space, continuous electrical power, and cooling create substantial recurring operational costs for large, rarely accessed archives.</td>
+                <td><strong>Uneconomical at large scale:</strong> Low entry cost for a few discs, but high cost per GB for high-capacity archive discs, optical drives/libraries, and manual/robotic handling across large record volumes.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Durability</td>
+                <td><strong>Strong archival longevity with proper care:</strong> Rated for roughly 15–30+ years under controlled temperature and humidity, supports physical air-gapping against ransomware/accidental writes, and benefits from periodic migration/refresh cycles.</td>
+                <td><strong>Moderate mechanical/operational durability:</strong> Spinning platters, motors, bearings, and controllers face mechanical wear and higher failure risk over multi-decade spans; online arrays remain exposed to logical corruption or malware if connected.</td>
+                <td><strong>Mixed / dependent on disc grade and handling:</strong> Consumer CD-Rs/DVD-Rs can degrade due to dye breakdown, scratches, or UV/heat exposure; archival-grade discs resist environmental wear well but remain vulnerable to physical scratching and format/drive obsolescence.</td>
+              </tr>
+              <tr>
+                <td class="criterion-name">Data Retrieval Time</td>
+                <td><strong>Slower random seek, strong sequential streaming:</strong> Locating an arbitrary file can take tens of seconds to a few minutes due to robotic cartridge picking, loading, and sequential tape winding, followed by high streaming throughput.</td>
+                <td><strong>Fastest access among the three:</strong> Direct random block access with low seek/rotational latency (milliseconds), enabling near-instant file/database retrieval when the RAID/NAS volume is online.</td>
+                <td><strong>Moderate to slow:</strong> Disc insertion/loading and optical seek/spin-up take seconds; single-drive throughput is modest and multi-disc searches are slow without indexed catalogs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="justification-heading">
+        <h2 id="justification-heading">3. Justification &amp; Practical Governance Notes</h2>
+        <ul class="clean-list">
+          <li><span class="strong-label">Why Tape Wins for Institutional Archives:</span> Institutional archives grow continuously over years while most historical records are accessed infrequently. Tape keeps large volumes affordable per GB, removes idle power drain, isolates archives from network-borne cyber threats when cartridges are kept offline/off-site, and streams large datasets reliably during audits or bulk restores.</li>
+          <li><span class="strong-label">Why RAID/NAS Is Not Ideal Alone for Deep Archives:</span> Keeping massive cold archives spinning continuously on RAID/NAS wastes power and cooling while exposing data to controller faults, bit rot/rebuild stress, or network attacks unless paired with snapshots, replication, and offline backups. However, a small disk tier is valuable as a fast staging buffer or for frequently requested recent records.</li>
+          <li><span class="strong-label">Why Optical Discs Fall Short at Scale:</span> Managing thousands of CDs, DVDs, or Blu-ray discs creates heavy physical handling, media cataloging, and hardware/format obsolescence risks compared to automated tape libraries.</li>
+          <li><span class="strong-label">Essential Archival Practice Regardless of Medium:</span> No single storage medium lasts forever without active stewardship. Institutions should pair tape archives with checksum verification, redundant copies (such as a second copy at a separate site), and planned media migration before cartridges or drive standards age out.</li>
+        </ul>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 7 -->
+    <div id="topic-7" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 7 • Computer Architecture Critique</span>
+        <h2 class="topic-title">Is Increasing CPU Clock Speed Alone the Best Way to Improve Performance?</h2>
+        <p class="topic-sub">Evaluating clock frequency against cache memory size, word length, number of cores, and main memory capacity.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="thesis-heading">
+        <h2 id="thesis-heading">1. Critique of the Claim</h2>
+        <blockquote>&ldquo;Increasing the CPU clock speed alone is the best way to improve computer performance.&rdquo;</blockquote>
+        <p>This claim is <strong>incomplete and often misleading</strong> in modern computing. While a higher clock frequency (measured in gigahertz, GHz) increases the rate at which clock ticks occur—potentially speeding up instruction timing when everything else is well balanced—clock speed alone does not determine overall system performance.</p>
+        <p>In practice, real-world performance is governed by end-to-end execution across hardware and software: how quickly instructions and data reach the processor, how much work is done per cycle or in parallel, how large a numeric/addressing unit the processor handles natively, and how often the system avoids memory bottlenecks or storage paging. Furthermore, pushing clock speeds higher increases dynamic power consumption and heat dissipation (thermal limits), often forcing processors to throttle frequency under sustained load.</p>
+      </section>
+
+      <section class="card-section" aria-labelledby="factors-heading">
+        <h2 id="factors-heading">2. Role of Key Architectural Factors</h2>
+        <ul class="factor-list">
+          <li class="factor-card">
+            <div class="factor-title">Cache Memory Size</div>
+            <p class="factor-desc"><span class="strong-label">Why clock speed alone isn&rsquo;t enough:</span> A fast CPU clock starves if the processor spends cycles waiting for instructions or data from slower main memory. Larger, well-structured caches (L1, L2, L3) keep frequently used instructions and working data closer to execution units, raising cache hit rates and reducing memory stall time.</p>
+          </li>
+          <li class="factor-card">
+            <div class="factor-title">Word Length</div>
+            <p class="factor-desc"><span class="strong-label">Why clock speed alone isn&rsquo;t enough:</span> Word length (such as 32-bit vs. 64-bit architectures) defines the natural data width processed by registers, datapaths, and ALUs, as well as virtual/physical address space scale. A wider word length allows larger integers/addresses to be manipulated in fewer operations and supports larger addressable memory spaces without multi-word workarounds.</p>
+          </li>
+          <li class="factor-card">
+            <div class="factor-title">Number of Cores</div>
+            <p class="factor-desc"><span class="strong-label">Why clock speed alone isn&rsquo;t enough:</span> Adding CPU cores enables true parallel execution of multiple threads or processes simultaneously. For multi-threaded workloads—such as servers, compilation, video encoding, and simulations—adding cores often yields greater throughput and better thermal efficiency than raising clock frequency on a single core (provided software can parallelize the workload).</p>
+          </li>
+          <li class="factor-card">
+            <div class="factor-title">Main Memory Capacity</div>
+            <p class="factor-desc"><span class="strong-label">Why clock speed alone isn&rsquo;t enough:</span> If main memory (RAM) is too small for the active operating system and working set, the system resorts to paging/swapping to slower secondary storage (SSD/HDD). Even a very high-GHz CPU experiences severe slowdowns when thrashing or waiting on storage I/O; sufficient RAM capacity keeps active datasets resident in fast memory.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card-section" aria-labelledby="t7-summary-heading">
+        <h2 id="t7-summary-heading">3. Summary Table: Bottleneck When Clock Speed Is Increased Alone</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architectural Factor</th>
+                <th>What Happens If Only Clock Speed Increases</th>
+                <th>Performance Contribution of the Factor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="factor-name">Cache Memory Size</td>
+                <td>Frequent cache misses still force the fast CPU to wait on slower main memory accesses.</td>
+                <td>Reduces average memory latency by holding hot code and data near the CPU.</td>
+              </tr>
+              <tr>
+                <td class="factor-name">Word Length</td>
+                <td>Narrower datapaths/addressing may still require extra instructions or limit addressable memory space.</td>
+                <td>Increases native data/operand width and supports larger memory addressability.</td>
+              </tr>
+              <tr>
+                <td class="factor-name">Number of Cores</td>
+                <td>Parallel workloads remain constrained by thread concurrency and thermal/power limits on fewer cores.</td>
+                <td>Boosts concurrent throughput across independent tasks or parallel threads.</td>
+              </tr>
+              <tr>
+                <td class="factor-name">Main Memory Capacity</td>
+                <td>Insufficient RAM still triggers disk swapping/paging and I/O stalls under heavy working sets.</td>
+                <td>Keeps active programs and datasets in memory, preventing severe storage-induced slowdowns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="conclusion-heading">
+        <h2 id="conclusion-heading">4. Balanced Performance Takeaway</h2>
+        <ul class="clean-list">
+          <li><span class="strong-label">System Balance Matters Most:</span> True computer performance comes from matching CPU clock speed and core count with adequate cache hierarchy, appropriate word length/OS support, sufficient main memory capacity, and fast storage/I/O aligned to the actual workload.</li>
+        </ul>
+      </section>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- TOPIC 8 -->
+    <div id="topic-8" class="topic-module">
+      <div class="topic-banner">
+        <span class="eyebrow">Topic 8 • Lab Infrastructure Architecture</span>
+        <h2 class="topic-title">Balanced Configuration for a 60-Student College Computer Lab</h2>
+        <p class="topic-sub">Coherent CPU, main memory (RAM and cache), primary storage, and backup/mass storage specification engineered for budget efficiency, reliability, and classroom workloads.</p>
+      </div>
+
+      <section class="card-section" aria-labelledby="workload-heading">
+        <h2 id="workload-heading">1. Workload Profile &amp; Budget Design Principles</h2>
+        <p>A 60-student teaching lab typically supports simultaneous programming environments (IDEs, compilers, local containers/VMs), office productivity suites, database/web tools, and browser-based learning platforms, with class periods starting and ending in bursts. Under a constrained college budget, overspending on flagship workstation GPUs or excessive per-node enterprise storage rarely delivers proportional classroom value.</p>
+        <p>Instead, a <strong>balanced, tiered architecture</strong> invests in responsive 64-bit multi-core CPUs, adequate RAM and on-chip cache so student sessions do not thrash, fast local SSDs per workstation for snappy OS/application boot, and a centralized network storage/backup tier (NAS/RAID plus off-site/removable cold backup) shared across all 60 machines.</p>
+      </section>
+
+      <section class="card-section" aria-labelledby="specs-heading">
+        <h2 id="specs-heading">2. Proposed Hardware Specification</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Recommended Specification</th>
+                <th>Role in the Lab</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tier-name">Processor (CPU)</td>
+                <td>64-bit mainstream desktop class CPU with 6 performance cores (or 6–8 hybrid cores), ~3.0–4.5+ GHz boost range, integrated graphics, and moderate TDP (~65 W class).</td>
+                <td>Handles concurrent compilation, browser tabs, and light virtualization/containers without heavy discrete GPU or extreme power/cooling costs.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Main Memory (RAM &amp; Cache)</td>
+                <td><strong>RAM:</strong> 16 GB DDR4/DDR5 per workstation (configured in dual-channel pairs).<br /><strong>Cache:</strong> Built-in L1/L2 per core plus ~12–24 MB shared L3 cache on the CPU.</td>
+                <td>Keeps OS, IDE, browser, and lab tools resident in RAM simultaneously; on-chip cache reduces stalls on hot loops and compiler/runtime code.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Primary Storage</td>
+                <td>512 GB NVMe (or SATA) SSD per workstation, partitioned cleanly for OS/lab software and local scratch/temp files.</td>
+                <td>Delivers fast OS startup, rapid IDE/app launches, and responsive local file operations across 60 simultaneous logins.</td>
+              </tr>
+              <tr>
+                <td class="tier-name">Backup &amp; Mass Storage</td>
+                <td>Centralized rack/tower NAS/server with redundant RAID array (e.g., RAID 6 or RAID 10 using multi-TB enterprise HDDs, ~16–32+ TB usable depending on archive retention) + periodic removable/tape or off-site backup copy.</td>
+                <td>Provides shared student home directories/course images, central disk snapshots, and protected periodic backups/archives for all 60 workstations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="synergy-heading">
+        <h2 id="synergy-heading">3. How the Choices Work Together Within a Limited Budget</h2>
+        <div class="spec-grid">
+          <div class="spec-card">
+            <h3>CPU + Cache + RAM Balance</h3>
+            <p>A 6-core 64-bit CPU with 16 GB dual-channel RAM and healthy L3 cache avoids the two classic budget traps: pairing a fast CPU with 8 GB RAM (causing swap slowdowns when IDEs and browsers open) or buying high core counts that sit idle while waiting on slow memory/storage.</p>
+          </div>
+          <div class="spec-card">
+            <h3>Local SSD + Shared NAS/RAID</h3>
+            <p>Giving each of the 60 PCs a 512 GB SSD eliminates network boot/disk bottlenecks during class starts, while centralizing large shared datasets, VM/OS images, and student work on a RAID-protected NAS avoids buying expensive multi-terabyte drives for every single workstation.</p>
+          </div>
+          <div class="spec-card">
+            <h3>Thermal, Power &amp; Lifecycle Savings</h3>
+            <p>~65 W class CPUs with integrated graphics lower PSU, air-conditioning, and electricity costs across 60 units, while standardizing identical hardware simplifies OS imaging, maintenance, and spare-part stocking.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" aria-labelledby="operations-heading">
+        <h2 id="operations-heading">4. Backup &amp; Lab Operations Workflow</h2>
+        <ol class="clean-list">
+          <li><span class="strong-label">Standardized Gold Image:</span> Maintain a clean base OS + lab software image on the central server so workstations can be refreshed or re-imaged quickly between terms or after lab issues.</li>
+          <li><span class="strong-label">Centralized Student Workspaces &amp; Snapshots:</span> Store coursework/project folders on the RAID-protected NAS with automated daily snapshots to recover quickly from accidental deletions or bad edits.</li>
+          <li><span class="strong-label">Scheduled Periodic Backups &amp; Offline Copy:</span> Run scheduled backups from the NAS to a dedicated backup target plus an offline/removable or off-site copy (such as tape or external archive media) to guard against ransomware, controller faults, or facility incidents.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer>
+      Complete Computer Architecture &amp; Storage Systems Compilation &bull; All Topics in One HTML File
+    </footer>
+  </div>
+</body>
+</html>
